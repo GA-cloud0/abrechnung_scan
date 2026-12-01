@@ -137,6 +137,8 @@
   .row input.betrag { width:7.2em; flex:0 0 auto; margin:0; padding:9px 10px; text-align:right;
     font-size:18px; font-weight:700; }
   .row input.betrag.falsch { border-color:var(--bad); color:var(--bad); }
+
+  .row .ohne { color:var(--warn); }
   .row .eurz { flex:0 0 auto; font-size:17px; font-weight:700; color:var(--dim); margin-left:-2px; }
 
   textarea.notiz { display:block; width:100%; margin-top:10px; padding:11px 13px; font:inherit; font-size:16px;
@@ -304,7 +306,7 @@ var TXT = {
         ready:'Bereit', reading:'Erkenne …', suche:'Suche …', laedt:'Lädt …', sendet:'Wird gebucht …', noRead:'Nichts erkannt', noCam:'Scannen nicht möglich',
         check:'Prüfziffer falsch', offline:'Kein Netz', needPair:'Anmelden',
         pairFail:'Kopplung fehlgeschlagen', nurFiliale:'Nur für Filialen', forbidden:'Keine Berechtigung',
-        rechnungsdatum:'Abrechnungsdatum', datumStandard:'Vorgeschlagenes Datum', datumBelegt:'Für dieses Datum besteht bereits eine Abrechnung; zuerst zurücknehmen', startdatum:'Startdatum', fertig:'Erledigt', zuletzt:'Zuletzt', stk:'Beutel',
+        rechnungsdatum:'Abrechnungsdatum', datumStandard:'Vorgeschlagenes Datum', datumBelegt:'Tag schon abgerechnet; zum Zurücknehmen einen seiner Beutel scannen', fertig:'Erledigt', zuletzt:'Zuletzt', stk:'Beutel',
         fotoFehler:'Foto nicht lesbar', fotoMissing:'Bitte ein Foto hinzufügen', fotoSmall:'Foto leer oder zu klein; bitte neu aufnehmen', fotoLarge:'Foto zu groß; bitte verkleinern', fotoDecode:'Bilddaten beschädigt; bitte neu auswählen', fotoJpeg:'JPEG-Erstellung fehlgeschlagen; bitte neu aufnehmen', fotoNummer:'Foto', fotoLaedt:'Fotos werden vorbereitet …', maxFotos:'Höchstens 15 Fotos',
         leerTag:'Kein Geld', buchen:'Buchen', bestaetigen:'Bestätigen', zurueck:'Zurücknehmen',
         abrZurueck:'Abrechnung zurücknehmen', uebZurueck:'Übergabe zurücknehmen',
@@ -313,21 +315,21 @@ var TXT = {
         neu:'Neuer Beutel', ungueltig:'Barcode ungültig', doppelt:'Schon in der Liste',
         maxBeutel:'Höchstens 10 Beutel', schonGescannt:'Schon gescannt', erledigtHeute:'Heute erledigt',
         stTresor:'Im Tresor', stAbgeholt:'Übergeben', stGezaehlt:'Von der Bank gezählt',
-        stFremd:'Kein Abrechnungsbeutel', fremd:'Kein Abrechnungsbeutel', andereFiliale:'Andere Filiale',
+        stFremd:'Kein Abrechnungsbeutel', andereFiliale:'Andere Filiale', ohneAbr:'Ohne Abrechnung',
         abrDone:'Gebucht', leerDone:'Kein Geld gebucht', uebDone:'Übergabe gebucht', zurueckDone:'Zurückgenommen',
         errDatum:'Datum geändert', errStart:'Datum ungültig', errExists:'Schon erfasst', errBetrag:'Betrag ungültig',
         errFoto:'Foto fehlerhaft', errLeer:'Kein Beutel', errTresor:'Nicht im Tresor',
         errAbgeholt:'Schon übergeben', notFound:'Nicht gefunden', updated:'Neue Fassung geladen',
         beutel:'Beutel', material:'Belege', kamera:'Kamera', album:'Galerie', stkFoto:'Fotos', notiz:'Notiz',
         tipGlare:'Schräg halten - Spiegelung vermeiden', eingabe:'OK',
-        betragOffen:'Betrag nicht erfasst', tresor:'Tresor' },
+        tresor:'Tresor' },
   zh: { title:'go asia 做账记录', tabAbr:'做账', tabUeb:'交袋',
         cam:'扫描', camOff:'停止', photo:'拍照取码', reload:'刷新',
         save:'确定', code:'配对码', unpair:'解除', cancel:'取消',
         ready:'就绪', reading:'识别中…', suche:'查询中…', laedt:'加载中…', sendet:'正在提交…', noRead:'未识别', noCam:'无法扫描',
         check:'校验位错误', offline:'无网络', needPair:'请先配对',
         pairFail:'配对失败', nurFiliale:'仅限门店', forbidden:'无权限',
-        rechnungsdatum:'账单日期', datumStandard:'使用默认日期', datumBelegt:'该日期已有账单，请先撤回再重新提交', startdatum:'开始日期', fertig:'已完成', zuletzt:'上次', stk:'袋',
+        rechnungsdatum:'账单日期', datumStandard:'使用默认日期', datumBelegt:'该日期已做账；扫当天的钱袋可撤回', fertig:'已完成', zuletzt:'上次', stk:'袋',
         fotoFehler:'照片无法读取', fotoMissing:'请添加照片', fotoSmall:'照片为空或过小，请重新拍摄', fotoLarge:'照片过大，请缩小后重试', fotoDecode:'照片数据损坏，请重新选择', fotoJpeg:'JPEG 转换失败，请重新拍摄', fotoNummer:'照片', fotoLaedt:'处理照片…', maxFotos:'最多 15 份',
         leerTag:'无钱袋', buchen:'提交', bestaetigen:'确认', zurueck:'撤回',
         abrZurueck:'撤回做账', uebZurueck:'撤回交袋',
@@ -336,14 +338,14 @@ var TXT = {
         neu:'新钱袋', ungueltig:'条码无效', doppelt:'已在列表',
         maxBeutel:'最多 10 袋', schonGescannt:'已扫过', erledigtHeute:'今天已完成',
         stTresor:'在保险柜', stAbgeholt:'已交出', stGezaehlt:'银行已清点',
-        stFremd:'非做账钱袋', fremd:'非做账钱袋', andereFiliale:'非本店钱袋',
+        stFremd:'非做账钱袋', andereFiliale:'非本店钱袋', ohneAbr:'未做账',
         abrDone:'已提交', leerDone:'已记无钱袋', uebDone:'已交袋', zurueckDone:'已撤回',
         errDatum:'日期已变', errStart:'日期无效', errExists:'条码已登记', errBetrag:'金额无效',
         errFoto:'照片有误', errLeer:'没有钱袋', errTresor:'不在保险柜',
         errAbgeholt:'已有袋交出', notFound:'未找到', updated:'已更新到新版本',
         beutel:'钱袋', material:'材料', kamera:'拍照', album:'相册', stkFoto:'份', notiz:'备注',
         tipGlare:'斜一点拿手机，避开反光', eingabe:'确定',
-        betragOffen:'金额未登记', tresor:'保险柜' }
+        tresor:'保险柜' }
 };
 var lang = 'de';
 function t(k) { return (TXT[lang] && TXT[lang][k]) || TXT.de[k] || k; }
@@ -651,16 +653,22 @@ var FEHLER_KEY = { datum:'errDatum', exists:'errExists', gs1:'ungueltig', betrag
                    auth:'needPair' };
 var STATUS_KEY = { '保险柜':'stTresor', '已交出':'stAbgeholt', '已清点':'stGezaehlt', '系统外':'stFremd' };
 
+var FOTO_KEY = { missing:'fotoMissing', count:'maxFotos', small:'fotoSmall', large:'fotoLarge', decode:'fotoDecode', jpeg:'fotoJpeg' };
+
 var NEU_LADEN = { datum:1, nichtImTresor:1, abgeholt:1, gezaehlt:1, exists:1, unknown:1 };
 
 function fehlerZeigen(d) {
   if (!d) { flashT('bad', 'offline'); return; }
   if (d.code === 'foto' && d.fotoGrund) {
-    var fotoKeys = { missing:'fotoMissing', count:'maxFotos', small:'fotoSmall', large:'fotoLarge', decode:'fotoDecode', jpeg:'fotoJpeg' };
-    flashT('bad', fotoKeys[d.fotoGrund] || 'errFoto', d.fotoIndex ? t('fotoNummer') + ' ' + d.fotoIndex : '');
+    flashT('bad', FOTO_KEY[d.fotoGrund] || 'errFoto', d.fotoIndex ? t('fotoNummer') + ' ' + d.fotoIndex : '');
     return;
   }
-  if (d.code === 'datum' && d.datumGrund === 'exists') { flashT('bad', 'datumBelegt', datumText(d.datum)); return; }
+  if (d.code === 'datum' && d.datumGrund === 'exists') {
+
+    if (d.typ === '无钱袋') leerZurueckFragen(d.datum);
+    else flashT('bad', 'datumBelegt', datumText(d.datum));
+    return;
+  }
   var zusatz = d.code === 'datum' ? datumText(d.next) :
                d.barcode ? String(d.barcode).slice(-6) :
                d.barcodes ? d.barcodes.map(function (b) { return String(b).slice(-6); }).join(' ') : '';
@@ -875,12 +883,11 @@ function leerFragen() {
   });
 }
 
-function leerZurueckFragen() {
-  var z = stand && stand.letzte;
-  if (arbeitet || !z || z.typ !== '无钱袋') return;
-  frage({ titel:t('leerZurueck'), gross:datumGross(z.datum), knopf:t('zurueck'), rot:true }, function () {
-    schreiben('leertagZurueck', { datum:z.datum }, function () {
-      flash('ok', t('zurueckDone'), datumText(z.datum));
+function leerZurueckFragen(datum) {
+  if (arbeitet || !datum) return;
+  frage({ titel:t('leerZurueck'), gross:datumGross(datum), knopf:t('zurueck'), rot:true }, function () {
+    schreiben('leertagZurueck', { datum:datum }, function () {
+      flash('ok', t('zurueckDone'), datumText(datum));
     });
   });
 }
@@ -908,20 +915,53 @@ function uebAuswahl() {
   }).filter(Boolean);
 }
 
+function uebBetrag(b) { return b.neu ? betragLesen(b.text) : Number(b.betrag); }
+function uebBetraege(liste) { return liste.map(uebBetrag); }
+function uebVollstaendig(liste) { return liste.every(function (b) { return uebBetrag(b) !== null; }); }
+
 function uebSumme(liste) {
-  return liste.some(function (b) { return b.betrag === '' || b.betrag === null || b.betrag === undefined; }) ? '' : summeVon(liste);
+  return uebVollstaendig(liste) ? runde(uebBetraege(liste).reduce(function (a, b) { return a + b; }, 0)) : '';
 }
 function uebSummentext(liste) {
   var summe = uebSumme(liste);
-  return liste.length + ' ' + t('stk') + ABSTAND + (summe === '' ? t('betragOffen') : euro(summe));
+  return summe === '' ? liste.length + ' ' + t('stk') : beutelSumme(liste.length, summe);
 }
 
 function summeVon(liste) { return runde(liste.reduce(function (a, b) { return a + Number(b.betrag || 0); }, 0)); }
 
+function istOhneAbr(b) { return !!b.neu || !!b.ohne || b.betrag === ''; }
+
 function tresorZeile(b, weg) {
-  return '<div class="row"><span class="g"><b>' + esc(datumText(b.datum)) + '</b><div>' + nummerHtml(b.barcode) + '</div></span>' +
-    '<span class="eur">' + esc(b.betrag === '' ? t('betragOffen') : euro(b.betrag)) + '</span>' +
+  var falsch = !!b.neu && b.text.trim() !== '' && betragLesen(b.text) === null;
+  return '<div class="row"><span class="g">' +
+    (istOhneAbr(b) ? '<b class="ohne">' + esc(t('ohneAbr')) + '</b>' : '<b>' + esc(datumText(b.datum)) + '</b>') +
+    '<div>' + nummerHtml(b.barcode) + '</div></span>' +
+    (b.neu
+      ? '<input class="betrag' + (falsch ? ' falsch' : '') + '" type="text" inputmode="decimal" autocomplete="off"' +
+        ' placeholder="0,00" data-bc="' + esc(b.barcode) + '" value="' + esc(b.text) + '"><span class="eurz">€</span>'
+      : '<span class="eur">' + esc(euro(b.betrag)) + '</span>') +
     (weg ? '<span class="x" data-weg="' + esc(b.barcode) + '">&times;</span>' : '') + '</div>';
+}
+
+var uebListeStand = '';
+function uebListeZeichnen(wahl) {
+  var jetzt = lang + '|' + wahl.map(function (b) { return b.barcode + (b.neu ? '*' : '=' + b.betrag); }).join('|');
+  if (jetzt === uebListeStand) return;
+  uebListeStand = jetzt;
+  $('uebListe').innerHTML = wahl.map(function (b) { return tresorZeile(b, true); }).join('');
+}
+
+function uebSummeZeichnen() {
+  var wahl = uebAuswahl();
+  $('uebSumme').textContent = wahl.length ? uebSummentext(wahl) : '';
+  $('btnUebBuchen').disabled = arbeitet || !wahl.length || !ueb.fotos.length || !uebVollstaendig(wahl);
+}
+
+function fokusUebBetrag(barcode) {
+  var felder = document.querySelectorAll('#uebListe input.betrag');
+  for (var i = 0; i < felder.length; i++) {
+    if (gleich(felder[i].dataset.bc, barcode)) { try { felder[i].focus(); } catch (e) {} return; }
+  }
 }
 
 function uebZeichnen() {
@@ -934,24 +974,28 @@ function uebZeichnen() {
   $('tabTresorZahl').textContent = liste.length ? String(liste.length) : '';
 
   var wahl = uebAuswahl();
-  $('uebListe').innerHTML = wahl.map(function (b) { return tresorZeile(b, true); }).join('');
-  $('uebSumme').textContent = wahl.length ? uebSummentext(wahl) : '';
+  uebListeZeichnen(wahl);
   show($('uebKopf'), wahl.length > 0);
 
   show($('uebArbeit'), !!stand);
   fotosZeichnen($('fotosUeb'), $('fotoZahlUeb'), ueb);
   notizZeigen($('notizUeb'), ueb);
-  $('btnUebBuchen').disabled = arbeitet || !wahl.length || !ueb.fotos.length;
+  uebSummeZeichnen();
 }
 
 function uebHinzufuegen(b) {
-  if (istAngehakt(b.barcode)) { flashT('warn', 'schonGescannt', String(b.barcode).slice(-6)); return; }
-  ueb.beutel = ueb.beutel.filter(function (x) { return !gleich(x.barcode, b.barcode); });
-  ueb.beutel.push(b);
-  ueb.haken.push(b.barcode);
+  var kurz = String(b.barcode).slice(-6);
+  if (istAngehakt(b.barcode)) { flashT('warn', 'schonGescannt', kurz); return; }
+  var ohneBetrag = b.betrag === '' || b.betrag === null || b.betrag === undefined;
+  var x = { barcode:b.barcode, datum:b.datum || '', betrag:ohneBetrag ? '' : b.betrag,
+            ohne:!!b.ohne, neu:ohneBetrag, text:'' };
+  ueb.beutel = ueb.beutel.filter(function (y) { return !gleich(y.barcode, x.barcode); });
+  ueb.beutel.push(x);
+  ueb.haken.push(x.barcode);
   ueb.rid = '';
   uebZeichnen();
-  flash('ok', b.betrag === '' ? t('neu') : euro(b.betrag), String(b.barcode).slice(-6));
+  if (x.neu) { flashT('warn', 'ohneAbr', kurz); fokusUebBetrag(x.barcode); }
+  else flash('ok', euro(x.betrag), kurz);
 }
 
 function uebScan(code) {
@@ -968,7 +1012,7 @@ function uebScan(code) {
     wartenAus();
     if (!d || !d.ok) { fehlerZeigen(d); return; }
     if (d.gs1 === false) { flashT('bad', 'ungueltig', kurz); return; }
-    if (!d.found) { uebHinzufuegen({ barcode:code, datum:'', betrag:'' }); return; }
+    if (!d.found) { uebHinzufuegen({ barcode:d.barcode || code, datum:'', betrag:'' }); return; }
     if (!d.eigen) { flashT('bad', 'andereFiliale', kurz); return; }
     if (d.status === '已交出') { uebZurueckFragen(d); return; }
     if (d.status === '已清点' || d.status === '系统外') { flashT('warn', 'stGezaehlt', kurz); return; }
@@ -979,7 +1023,7 @@ function uebScan(code) {
 function uebZurueckFragen(d) {
   frage({ titel:t('uebZurueck'), gross:esc(euro(d.betrag)),
           zeilen:['<div class="row"><span class="g">' + nummerHtml(d.barcode) +
-                  '<div class="s">' + esc(datumText(d.datum)) + '</div></span></div>',
+                  '<div class="s">' + esc(istOhneAbr(d) ? t('ohneAbr') : datumText(d.datum)) + '</div></span></div>',
                   d.abholungAm ? '<div class="hint">' + esc(t('abgegeben') + ' ' + zeitText(d.abholungAm)) + '</div>' : ''],
           knopf:t('zurueck'), rot:true }, function () {
     schreiben('abholungZurueck', { barcode:d.barcode }, function () {
@@ -991,21 +1035,28 @@ function uebZurueckFragen(d) {
 function uebBuchen() {
   if (arbeitet || fotoLaeuft || !stand) return;
   var wahl = uebAuswahl();
-  if (!wahl.length || !ueb.fotos.length) return;
+  if (!wahl.length || !ueb.fotos.length || !uebVollstaendig(wahl)) return;
   var codes = wahl.map(function (b) { return b.barcode; });
-  var summe = uebSumme(wahl);
+  var werte = uebBetraege(wahl), summe = uebSumme(wahl);
 
   frage({ titel:t('tabUeb'),
-          gross:esc(summe === '' ? t('betragOffen') : euro(summe)) + '<span class="wt">' + esc(codes.length + ' ' + t('stk')) + '</span>',
-          zeilen:wahl.map(function (b) { return beutelZeile(b.barcode, b.betrag, b.betrag === '' ? t('betragOffen') : datumText(b.datum)); }),
+          gross:esc(euro(summe)) + '<span class="wt">' + esc(codes.length + ' ' + t('stk')) + '</span>',
+          zeilen:wahl.map(function (b, i) {
+            return beutelZeile(b.barcode, werte[i], istOhneAbr(b) ? t('ohneAbr') : datumText(b.datum));
+          }),
           summe:t('material') + ' ' + ueb.fotos.length + ' ' + t('stkFoto'),
           notiz:ueb.notiz.trim(), knopf:t('bestaetigen') }, function () {
     if (!ueb.rid) ueb.rid = neueRid();
     var gesendet = ueb;
-    schreiben('abholung', { rid:ueb.rid, fotos:fotosZumSenden(ueb), barcodes:codes, notiz:ueb.notiz.trim() }, function () {
+    var body = { rid:ueb.rid, fotos:fotosZumSenden(ueb), barcodes:codes, notiz:ueb.notiz.trim() };
+
+    var betraege = [];
+    wahl.forEach(function (b, i) { if (b.neu) betraege.push({ barcode:b.barcode, betrag:werte[i] }); });
+    if (betraege.length) body.betraege = betraege;
+    schreiben('abholung', body, function () {
       if (ueb === gesendet) ueb = neueUebergabe();
       uebZeichnen();
-      flash('ok', t('uebDone'), uebSummentext(wahl));
+      flash('ok', t('uebDone'), beutelSumme(codes.length, summe));
     });
   });
 }
@@ -1037,7 +1088,7 @@ function beschaeftigt(on) {
   show($('busy'), on);
   if (on && stream) stopCam();
   abrSummeZeichnen();
-  $('btnUebBuchen').disabled = on || !uebAuswahl().length || !ueb.fotos.length;
+  uebSummeZeichnen();
 }
 
 var dialogJa = null, dialogOffen = false;
@@ -1414,6 +1465,16 @@ $('abrListe').onclick = function (ev) {
   abrSummeZeichnen();
 };
 
+$('uebListe').oninput = function (ev) {
+  var el = ev.target, bc = el && el.dataset ? el.dataset.bc : undefined;
+  var b = bc ? ueb.beutel.filter(function (x) { return gleich(x.barcode, bc); })[0] : null;
+  if (!b || !b.neu) return;
+  b.text = el.value;
+  ueb.rid = '';
+  el.classList.toggle('falsch', el.value.trim() !== '' && betragLesen(el.value) === null);
+  uebSummeZeichnen();
+};
+
 $('uebListe').onclick = function (ev) {
   var weg = ev.target && ev.target.dataset ? ev.target.dataset.weg : undefined;
   if (!weg || arbeitet) return;
@@ -1434,7 +1495,10 @@ $('notizAbr').oninput = function () { abr.notiz = $('notizAbr').value; abr.rid =
 $('notizUeb').oninput = function () { ueb.notiz = $('notizUeb').value; ueb.rid = ''; };
 $('btnBuchen').onclick = abrBuchenFragen;
 $('btnLeer').onclick = leerFragen;
-$('btnLeerZurueck').onclick = leerZurueckFragen;
+$('btnLeerZurueck').onclick = function () {
+  var z = stand && stand.letzte;
+  if (z && z.typ === '无钱袋') leerZurueckFragen(z.datum);
+};
 $('btnUebBuchen').onclick = uebBuchen;
 
 var REITER = { abr:'tabAbr', ueb:'tabUeb', tresor:'tresor' };
@@ -1510,7 +1574,7 @@ document.addEventListener('visibilitychange', function () {
 window.addEventListener('online', function () { setNet(true); autoPlanen(500); });
 window.addEventListener('offline', function () { setNet(false); });
 
-var BUILD = 'd8f160b37a42';
+var BUILD = 'e6a919334b05';
 var VERSION_TAKT = 600000, VERSION_FRIST = 900000;
 var versionUhr = 0, versionZiel = '', neuUhr = 0, versionZuletzt = 0;
 
